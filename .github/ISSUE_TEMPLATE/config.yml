@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Usage and contribution guide
+    url: https://github.com/itssathishkumarm/Playwright_AI_QA_Prompt/blob/main/CONTRIBUTING.md
+    about: Read the contribution guide before proposing changes.

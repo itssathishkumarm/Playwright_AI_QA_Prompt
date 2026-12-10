@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an improvement or a new QA prompt capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target prompt or portfolio area
+      placeholder: "e.g. Prompt 05 - Regression Impact Analyzer"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What QA workflow gap or user problem does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example input and expected output
+      description: Use synthetic or sanitized data only.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safeguards
+    attributes:
+      label: Submission checks
+      options:
+        - label: I have removed secrets, customer data, and employer-confidential information.
+          required: true
+        - label: I have checked that this is not already covered by an open issue.
+          required: true
