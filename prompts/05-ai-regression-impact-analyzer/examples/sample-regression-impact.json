@@ -1,0 +1,132 @@
+{
+  "changeOverview": {
+    "summary": "Synthetic example: checkout shipping-threshold calculation changed.",
+    "pullRequest": "PR-EXAMPLE",
+    "baseCommit": "abc123",
+    "headCommit": "def456",
+    "diffCompleteness": "complete"
+  },
+  "changedFiles": [
+    {
+      "path": "src/checkout/shipping/threshold.ts",
+      "changeType": "modified",
+      "previousPath": null,
+      "changeSummary": "Changed calculation that determines whether shipping threshold is met.",
+      "symbols": [
+        "calculateShippingThreshold"
+      ],
+      "evidence": [
+        "Synthetic diff hunk: comparison now uses eligible merchandise subtotal."
+      ]
+    },
+    {
+      "path": "tests/checkout/shipping-threshold.spec.ts",
+      "changeType": "modified",
+      "previousPath": null,
+      "changeSummary": "Updated unit coverage for threshold boundary.",
+      "symbols": [
+        "shipping threshold boundary test"
+      ],
+      "evidence": [
+        "Synthetic test file includes threshold boundary assertions."
+      ]
+    }
+  ],
+  "impactedAreas": [
+    {
+      "area": "Checkout shipping eligibility",
+      "impactType": "direct",
+      "risk": "High",
+      "confidence": "HIGH",
+      "rationale": "Changed function is the shipping threshold calculation used by checkout.",
+      "evidence": [
+        "src/checkout/shipping/threshold.ts: calculateShippingThreshold"
+      ],
+      "relatedRequirements": [
+        "REQ-EXAMPLE-12"
+      ]
+    },
+    {
+      "area": "Cart-to-checkout shipping messaging",
+      "impactType": "indirect",
+      "risk": "Medium",
+      "confidence": "MEDIUM",
+      "rationale": "Checkout message may consume the eligibility result; consumer relationship should be confirmed in caller code.",
+      "evidence": [
+        "Synthetic import/call relationship from checkout shipping selector."
+      ],
+      "relatedRequirements": [
+        "REQ-EXAMPLE-12"
+      ]
+    }
+  ],
+  "regressionPlan": [
+    {
+      "priority": "P0",
+      "testId": "UT-EX-01",
+      "testTitle": "Shipping threshold boundary calculation",
+      "testType": "unit",
+      "impactedArea": "Checkout shipping eligibility",
+      "confidence": "HIGH",
+      "evidence": [
+        "Test asserts below, equal-to, and above threshold cases."
+      ],
+      "isExistingTest": true,
+      "executionNotes": [
+        "Run in affected package before browser tests."
+      ]
+    },
+    {
+      "priority": "P1",
+      "testId": "E2E-EX-02",
+      "testTitle": "Checkout reflects shipping eligibility for cart subtotal",
+      "testType": "UI",
+      "impactedArea": "Cart-to-checkout shipping messaging",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Candidate mapped through the eligibility result consumer; verify actual test assertion."
+      ],
+      "isExistingTest": true,
+      "executionNotes": [
+        "Use deterministic product and promotion data."
+      ]
+    }
+  ],
+  "proposedTests": [
+    {
+      "title": "Promotion-excluded items do not incorrectly satisfy shipping threshold",
+      "priority": "P1",
+      "preconditions": [
+        "Cart contains eligible and excluded item types."
+      ],
+      "actions": [
+        "Add both item types and proceed to checkout."
+      ],
+      "expectedOutcome": "Threshold calculation follows the documented eligible-subtotal rule.",
+      "rationale": "No supplied existing test explicitly covers excluded item types."
+    }
+  ],
+  "coverageGaps": [
+    "No confirmed test mapping for shipping-threshold behavior when a promotion is applied."
+  ],
+  "executionSequence": [
+    {
+      "stage": "1. Static validation and unit tests",
+      "purpose": "Validate changed calculation and package health.",
+      "testRefs": [
+        "UT-EX-01"
+      ]
+    },
+    {
+      "stage": "2. Targeted checkout UI regression",
+      "purpose": "Validate user-visible shipping eligibility and messaging.",
+      "testRefs": [
+        "E2E-EX-02"
+      ]
+    }
+  ],
+  "warnings": [
+    "All file names, IDs, requirements, and diff evidence in this sample are synthetic.",
+    "Do not treat this sample as evidence about a real repository."
+  ]
+}

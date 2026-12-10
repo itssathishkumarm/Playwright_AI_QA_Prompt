@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Accessibility Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "findingId",
+    "page",
+    "ruleId",
+    "impact",
+    "description",
+    "affectedTargets",
+    "evidence",
+    "automatedStatus",
+    "manualFollowUp"
+  ],
+  "properties": {
+    "findingId": {
+      "type": "string"
+    },
+    "page": {
+      "type": "string"
+    },
+    "uiState": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ruleId": {
+      "type": "string"
+    },
+    "impact": {
+      "enum": [
+        "critical",
+        "serious",
+        "moderate",
+        "minor",
+        "unknown"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "helpUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "wcagTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affectedTargets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affectedNodeCount": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "automatedStatus": {
+      "enum": [
+        "violation",
+        "passed",
+        "incomplete",
+        "not_scanned"
+      ]
+    },
+    "manualFollowUp": {
+      "type": "boolean"
+    },
+    "recommendedNextSteps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exceptionReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

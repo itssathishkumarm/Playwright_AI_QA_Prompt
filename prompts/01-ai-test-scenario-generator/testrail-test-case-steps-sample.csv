@@ -1,0 +1,11 @@
+﻿Title,Section,Preconditions,Priority,Step,Expected Result,Additional Info,References
+Add one available product to cart,Cart / PDP,"Product is active, in stock and purchasable.
+Customer is on the product detail page.",P0,Open the product detail page for SKU-1001.,The product detail page displays the correct product.,SKU-1001,BR-01
+,,,,Select Add to Cart.,The product is added to the cart.,Quantity 1,
+,,,,Open the cart and inspect the line item.,"Product name, SKU, selected options, quantity, price, cart count and subtotal are correct.",,
+Validate minimum cart value for promotion,Promotions / Cart,"A promotion with a documented minimum spend is configured.
+The test environment permits controlled cart totals.",P1,Set the eligible cart value just below the configured minimum.,The promotion is not eligible if the documented rule requires the minimum to be met.,Minimum minus 0.01 in the applicable currency,BR-05
+,,,,Set the eligible cart value exactly at the configured minimum and apply the promotion.,Eligibility follows the documented inclusive or exclusive threshold rule.,Minimum threshold,
+Prevent duplicate order on repeated Place Order action,Checkout / Orders,"Valid checkout is ready in a non-production environment.
+The payment/order system supports safe test inspection.",P0,Submit Place Order once.,The order submission is accepted or a pending state is displayed.,Approved payment sandbox data,BR-09
+,,,,Trigger a rapid repeated submission and inspect created orders.,Only the intended order is created; duplicate submissions are safely handled.,Controlled repeated click/request,

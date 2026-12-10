@@ -1,0 +1,182 @@
+[
+  {
+    "path": ".github/PULL_REQUEST_TEMPLATE.md",
+    "size_bytes": 529,
+    "sha256": "4235622f87e4178781aa83c7f57fd0632b0a1c5b7906a0c0395f47893c0c1c75"
+  },
+  {
+    "path": "CODE_OF_CONDUCT.md",
+    "size_bytes": 1204,
+    "sha256": "6dd803d8db8f1a79cf135962a1e6ef1f46dad77d45fe3e07b220a21cfdc9d336"
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "size_bytes": 2867,
+    "sha256": "d5e3bef64ddac397ebb56f5566b75c6b7c10502ae25615f0a41098cb115c663c"
+  },
+  {
+    "path": "LICENSE-DECISION-REQUIRED.md",
+    "size_bytes": 1331,
+    "sha256": "632bb6098dd57693e2a2587684d7c1d4a2602423575c34cef5e3c87b7b0f968d"
+  },
+  {
+    "path": "README.md",
+    "size_bytes": 4794,
+    "sha256": "1235986bf9dd29ba31f49b5904950cf3d34c9afaa7519efebf6e676e9d023128"
+  },
+  {
+    "path": "RELEASE-CHECKLIST.md",
+    "size_bytes": 1755,
+    "sha256": "5d2449c72fa010cff314e4c10ec01bb30e2e7c7a40757e8001252b741dc8c66b"
+  },
+  {
+    "path": "docs/PORTFOLIO-OVERVIEW.md",
+    "size_bytes": 1677,
+    "sha256": "99140ec0496e5b8267f1665c9e852290a0bb6fb667827c93bef41d03e49bd49f"
+  },
+  {
+    "path": "docs/PROMPT-CATALOG.json",
+    "size_bytes": 1621,
+    "sha256": "70d66f20358b343d9990c6b2e1db10e57d156b5a206df28a04bf41b10e1c054f"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/EXPORT-ADAPTER-MAPPING.md",
+    "size_bytes": 5072,
+    "sha256": "857178cefc744c6c04cac658fd6a9ebf5c08438d50edcc59a174601120e94b4b"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/PROMPT-01-AI-Test-Scenario-Generator.md",
+    "size_bytes": 7746,
+    "sha256": "e7900d44af846bf082186287c6a5422fb5aa07b7a3f4ea1506f9c9d85b41b69a"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/Playwright_AI_Test_Scenario_Generator_Benchmark_v1.xlsx",
+    "size_bytes": 24234,
+    "sha256": "62228e5385ab4accb47f00637f176b373ebefb65baea2f2e8e06153e962d60f5"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/README.md",
+    "size_bytes": 1866,
+    "sha256": "0563f8f031b767c0488269f748adf07dc1e57115f82965c545da2486452b5c3b"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/azure-devops-services-test-cases-sample.csv",
+    "size_bytes": 1635,
+    "sha256": "c11ff768601cc4d8abe1f79ab4d1df155205dd1809cb47350115d07f063a7251"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/generic-test-cases.csv",
+    "size_bytes": 2203,
+    "sha256": "62bad778ff8a2e03cdb9b497190b6b108bf72b29595d64935626596891521f15"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/sample-test-cases.json",
+    "size_bytes": 3556,
+    "sha256": "76713429a32fa15ca27dc50edc2cdeadbd5ab63dfe0591f260d93f1e62e5ae11"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/testrail-test-case-steps-sample.csv",
+    "size_bytes": 1613,
+    "sha256": "fc4015e51cbfa40786ba2674f4f6c56ce4378da0e39e68cb02304549e4708195"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/universal-test-case.schema.json",
+    "size_bytes": 2338,
+    "sha256": "e55f744e4f1242b009ea0560d353cb3488cefb9b6b6297dae6eb98e267f430bd"
+  },
+  {
+    "path": "prompts/01-ai-test-scenario-generator/xray-cloud-test-case-import-sample.csv",
+    "size_bytes": 1425,
+    "sha256": "6aec32086005038ba9635c575900b7b35c2503b3867f7f9e9030c652c3623e8e"
+  },
+  {
+    "path": "prompts/02-playwright-typescript-automation-engineer/PROMPT-02-Playwright-TypeScript-Automation-Engineer.md",
+    "size_bytes": 11967,
+    "sha256": "e97c271e5292f10395ea1ff7d67462500195ca3ddca9d16dea31f6e36e45de79"
+  },
+  {
+    "path": "prompts/02-playwright-typescript-automation-engineer/README.md",
+    "size_bytes": 1678,
+    "sha256": "421a9a4a1c8432ae28257ba8bdc9eb2b1c7e189878a0718a540e0054ea168ce8"
+  },
+  {
+    "path": "prompts/02-playwright-typescript-automation-engineer/examples/ecommerce-cart-test-example.ts",
+    "size_bytes": 1189,
+    "sha256": "948f623526ba314eee61329d59fe6bf5398532c2f892008c5fa4ece8cc4e3ae4"
+  },
+  {
+    "path": "prompts/02-playwright-typescript-automation-engineer/manifest.json",
+    "size_bytes": 449,
+    "sha256": "186302917997ace1717efbcfeb37d3cd87f741354f741c692cb98bc8a4b73281"
+  },
+  {
+    "path": "prompts/03-ai-playwright-failure-analyzer/PROMPT-03-AI-Playwright-Failure-Analyzer.md",
+    "size_bytes": 7580,
+    "sha256": "8252dc8b3bf89b6053b340beca960e6c05200159a37aa0ed592250d0b7a8abeb"
+  },
+  {
+    "path": "prompts/03-ai-playwright-failure-analyzer/README.md",
+    "size_bytes": 1768,
+    "sha256": "a251e5e6d4c031d9bfad1d850c0a9f682e7259cfe2a6222c7244090b7c37f189"
+  },
+  {
+    "path": "prompts/03-ai-playwright-failure-analyzer/examples/sample-failure-analysis.json",
+    "size_bytes": 3642,
+    "sha256": "f0e13058703bc0d95b726643fe273e17099af7046921b4a10d336c50a7cd972d"
+  },
+  {
+    "path": "prompts/03-ai-playwright-failure-analyzer/schemas/failure-analysis.schema.json",
+    "size_bytes": 6477,
+    "sha256": "41a93525df6e01e47630e82e9cdccaf3a5562d8e1bd8009b3af54310097f4c02"
+  },
+  {
+    "path": "prompts/04-playwright-accessibility-testing-expert/MANUAL-ACCESSIBILITY-CHECKLIST.md",
+    "size_bytes": 1765,
+    "sha256": "557ac85b715ba02b47e2f1f96ec461c075930394193dba5ba5df1e3f07e30ff1"
+  },
+  {
+    "path": "prompts/04-playwright-accessibility-testing-expert/PROMPT-04-Playwright-Accessibility-Testing-Expert.md",
+    "size_bytes": 11112,
+    "sha256": "f8cd0255b05a294343b30b349f4f7b3ee81fbb22c6270cbb131cbf6ce7f22e4e"
+  },
+  {
+    "path": "prompts/04-playwright-accessibility-testing-expert/README.md",
+    "size_bytes": 1626,
+    "sha256": "98d56c1b89b838c0075750e0c3a812d1181f05c2e3b047db5657ddfab1230a20"
+  },
+  {
+    "path": "prompts/04-playwright-accessibility-testing-expert/examples/accessibility-fixture.ts",
+    "size_bytes": 638,
+    "sha256": "55bf0d8b2c5862313971834ad66c7246c5ff44fab5264ffa5fcca0294b7abf5b"
+  },
+  {
+    "path": "prompts/04-playwright-accessibility-testing-expert/examples/accessibility-smoke.spec.ts",
+    "size_bytes": 1270,
+    "sha256": "84d1ee7be31e1e5c1628e144f4f5a51488ab547cb21c38414e441b4f1e755a7e"
+  },
+  {
+    "path": "prompts/04-playwright-accessibility-testing-expert/schemas/accessibility-finding.schema.json",
+    "size_bytes": 1679,
+    "sha256": "4f03b1ea67a3180e9177e59a6daaeba65bde8a8bb83e1ec0326e9ba9b5c586fd"
+  },
+  {
+    "path": "prompts/05-ai-regression-impact-analyzer/PROMPT-05-AI-Regression-Impact-Analyzer.md",
+    "size_bytes": 12058,
+    "sha256": "60188f47ff488674e53c20191003a719a272409bd37249ebccb588a1f960ad41"
+  },
+  {
+    "path": "prompts/05-ai-regression-impact-analyzer/README.md",
+    "size_bytes": 2182,
+    "sha256": "6eef14f7657d4cc2275c84b8ba70058bb9300ae4f4dface6d935e095234df706"
+  },
+  {
+    "path": "prompts/05-ai-regression-impact-analyzer/examples/sample-regression-impact.json",
+    "size_bytes": 4110,
+    "sha256": "5b97825a860427f47e680948d18343b5d377de1b0f98a74d5d0e6f1be56e1fbf"
+  },
+  {
+    "path": "prompts/05-ai-regression-impact-analyzer/schemas/regression-impact.schema.json",
+    "size_bytes": 6302,
+    "sha256": "3aefd13d5cedb555b36579ca0401e8e4813047dc6622cdf57ab62a5b9594657a"
+  }
+]

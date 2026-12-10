@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Regression Impact Analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "changeOverview",
+    "changedFiles",
+    "impactedAreas",
+    "regressionPlan",
+    "proposedTests",
+    "coverageGaps",
+    "executionSequence",
+    "warnings"
+  ],
+  "properties": {
+    "changeOverview": {
+      "type": "object",
+      "required": [
+        "summary",
+        "diffCompleteness"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "pullRequest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseCommit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headCommit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diffCompleteness": {
+          "enum": [
+            "complete",
+            "partial",
+            "changed_files_only",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "changedFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "changeType",
+          "changeSummary"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "changeType": {
+            "enum": [
+              "added",
+              "modified",
+              "deleted",
+              "renamed",
+              "unknown"
+            ]
+          },
+          "previousPath": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "changeSummary": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "impactedAreas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "area",
+          "impactType",
+          "risk",
+          "confidence",
+          "rationale",
+          "evidence"
+        ],
+        "properties": {
+          "area": {
+            "type": "string"
+          },
+          "impactType": {
+            "enum": [
+              "direct",
+              "indirect",
+              "possible"
+            ]
+          },
+          "risk": {
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relatedRequirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "regressionPlan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "priority",
+          "testTitle",
+          "testType",
+          "impactedArea",
+          "confidence",
+          "evidence",
+          "isExistingTest"
+        ],
+        "properties": {
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "testId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "testTitle": {
+            "type": "string"
+          },
+          "testType": {
+            "enum": [
+              "UI",
+              "API",
+              "integration",
+              "component",
+              "unit",
+              "manual",
+              "other"
+            ]
+          },
+          "impactedArea": {
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isExistingTest": {
+            "type": "boolean"
+          },
+          "executionNotes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "proposedTests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "priority",
+          "preconditions",
+          "actions",
+          "expectedOutcome",
+          "rationale"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expectedOutcome": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "coverageGaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "executionSequence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "stage",
+          "purpose",
+          "testRefs"
+        ],
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "testRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

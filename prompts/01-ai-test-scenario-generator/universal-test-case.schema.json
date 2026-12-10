@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/qa/universal-test-case.schema.json",
+  "title": "Universal QA Test Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "test_case_id",
+    "requirement_ids",
+    "title",
+    "preconditions",
+    "steps",
+    "category",
+    "priority",
+    "automation_type",
+    "component",
+    "tags"
+  ],
+  "properties": {
+    "test_case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "test_data",
+          "expected_result"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "test_data": {
+            "type": "string"
+          },
+          "expected_result": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Positive",
+        "Negative",
+        "Boundary",
+        "Edge",
+        "Integration",
+        "Security",
+        "Accessibility",
+        "Performance",
+        "Exploratory",
+        "Business rule"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    "automation_type": {
+      "type": "string",
+      "enum": [
+        "UI",
+        "API",
+        "UI + API",
+        "Manual",
+        "Not yet determined"
+      ]
+    },
+    "component": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Playwright Failure Analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runSummary",
+    "clusters",
+    "flakyTests",
+    "unclusteredTests",
+    "warnings",
+    "redactionNotes"
+  ],
+  "properties": {
+    "runSummary": {
+      "type": "object",
+      "required": [
+        "totalTests",
+        "totalAttempts",
+        "passed",
+        "failed",
+        "timedOut",
+        "interrupted",
+        "flaky",
+        "skipped",
+        "unknown",
+        "uniqueClusters"
+      ],
+      "properties": {
+        "totalTests": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "totalAttempts": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "passed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "failed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "timedOut": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "interrupted": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "flaky": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "skipped": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unknown": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "runId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "environment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "browserProject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uniqueClusters": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "clusterId",
+          "title",
+          "priority",
+          "confidence",
+          "primaryCategory",
+          "affectedTestRefs",
+          "normalizedSignature",
+          "evidence",
+          "knownFacts",
+          "hypotheses",
+          "recommendations",
+          "verificationCriteria"
+        ],
+        "properties": {
+          "clusterId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "primaryCategory": {
+            "enum": [
+              "AUTOMATION_CODE",
+              "APPLICATION_BEHAVIOR",
+              "TEST_DATA",
+              "ENVIRONMENT_DEPENDENCY",
+              "INFRASTRUCTURE_RUNNER",
+              "UNKNOWN"
+            ]
+          },
+          "contributingFactors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "affectedTestRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "normalizedSignature": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "testRef",
+                "source",
+                "excerpt"
+              ],
+              "properties": {
+                "testRef": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "knownFacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hypotheses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verificationCriteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "flakyTests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "testRef",
+          "attemptHistory",
+          "observedPattern"
+        ],
+        "properties": {
+          "testRef": {
+            "type": "string"
+          },
+          "attemptHistory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "retry",
+                "status"
+              ],
+              "properties": {
+                "retry": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string"
+                },
+                "error": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "observedPattern": {
+            "type": "string"
+          },
+          "suspectedFactors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "unclusteredTests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "redactionNotes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

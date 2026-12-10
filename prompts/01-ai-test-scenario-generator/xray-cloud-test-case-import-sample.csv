@@ -1,0 +1,8 @@
+﻿Issue Id,Summary,Test Type,Issue Type,Step Action,Step Data,Step Expected,Requirement IDs,Priority,Labels
+CART-001,Add one available product to cart,Manual,Test,Open the product detail page for SKU-1001.,SKU-1001,The product detail page displays the correct product.,BR-01,P0,smoke cart add
+CART-001,,,,Select Add to Cart.,Quantity 1,The product is added to the cart.,,,
+CART-001,,,,Open the cart and inspect the line item.,,"Product name, SKU, selected options, quantity, price, cart count and subtotal are correct.",,,
+PROMO-008,Validate minimum cart value for promotion,Manual,Test,Set the eligible cart value just below the configured minimum.,Minimum minus 0.01 in the applicable currency,The promotion is not eligible if the documented rule requires the minimum to be met.,BR-05,P1,promo boundary
+PROMO-008,,,,Set the eligible cart value exactly at the configured minimum and apply the promotion.,Minimum threshold,Eligibility follows the documented inclusive or exclusive threshold rule.,,,
+CHK-005,Prevent duplicate order on repeated Place Order action,Manual,Test,Submit Place Order once.,Approved payment sandbox data,The order submission is accepted or a pending state is displayed.,BR-09,P0,checkout idempotency
+CHK-005,,,,Trigger a rapid repeated submission and inspect created orders.,Controlled repeated click/request,Only the intended order is created; duplicate submissions are safely handled.,,,

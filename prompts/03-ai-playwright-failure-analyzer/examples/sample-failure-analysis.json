@@ -1,0 +1,127 @@
+{
+  "runSummary": {
+    "runId": "synthetic-demo",
+    "environment": "INT1",
+    "browserProject": "chromium",
+    "commit": null,
+    "totalTests": 12,
+    "totalAttempts": 14,
+    "passed": 9,
+    "failed": 2,
+    "timedOut": 0,
+    "interrupted": 0,
+    "flaky": 1,
+    "skipped": 0,
+    "unknown": 0,
+    "uniqueClusters": 2
+  },
+  "clusters": [
+    {
+      "clusterId": "CL-001",
+      "title": "Cart subtotal assertion mismatch",
+      "priority": "P1",
+      "confidence": "MEDIUM",
+      "primaryCategory": "UNKNOWN",
+      "contributingFactors": [
+        "TEST_DATA",
+        "APPLICATION_BEHAVIOR"
+      ],
+      "affectedTestRefs": [
+        "TC-101",
+        "TC-104"
+      ],
+      "normalizedSignature": "Cart subtotal differs from expected value.",
+      "evidence": [
+        {
+          "testRef": "TC-101",
+          "source": "assertion",
+          "excerpt": "Expected subtotal 42.00; received 39.00"
+        },
+        {
+          "testRef": "TC-104",
+          "source": "assertion",
+          "excerpt": "Expected subtotal 18.00; received 15.00"
+        }
+      ],
+      "knownFacts": [
+        "Two tests failed on subtotal comparisons."
+      ],
+      "hypotheses": [
+        "A shared promotion, pricing rule, or test-data issue may explain the mismatch; evidence does not establish which."
+      ],
+      "recommendations": [
+        "Inspect cart API response and UI line-item breakdown.",
+        "Verify promotion eligibility and expected subtotal calculation."
+      ],
+      "verificationCriteria": [
+        "Re-run with deterministic product and promotion data.",
+        "Confirm API and UI values match the approved pricing rule."
+      ]
+    },
+    {
+      "clusterId": "CL-002",
+      "title": "Product search result not visible",
+      "priority": "P2",
+      "confidence": "LOW",
+      "primaryCategory": "UNKNOWN",
+      "contributingFactors": [
+        "AUTOMATION_CODE",
+        "ENVIRONMENT_DEPENDENCY"
+      ],
+      "affectedTestRefs": [
+        "TC-108"
+      ],
+      "normalizedSignature": "Expected product result did not become visible before assertion timeout.",
+      "evidence": [
+        {
+          "testRef": "TC-108",
+          "source": "assertion",
+          "excerpt": "Timed out waiting for product result to become visible."
+        }
+      ],
+      "knownFacts": [
+        "The result was not visible before the assertion timed out."
+      ],
+      "hypotheses": [
+        "Search latency, unavailable test data, or an incorrect locator may explain the symptom."
+      ],
+      "recommendations": [
+        "Inspect trace, search API response, and rendered accessible DOM.",
+        "Check browser console and environment health for the same attempt."
+      ],
+      "verificationCriteria": [
+        "Confirm product exists in test environment.",
+        "Verify locator against DOM and rerun with trace enabled."
+      ]
+    }
+  ],
+  "flakyTests": [
+    {
+      "testRef": "TC-112",
+      "attemptHistory": [
+        {
+          "retry": 0,
+          "status": "failed",
+          "error": "Temporary navigation timeout"
+        },
+        {
+          "retry": 1,
+          "status": "passed",
+          "error": null
+        }
+      ],
+      "observedPattern": "Failed initially and passed on retry.",
+      "suspectedFactors": [
+        "Transient navigation or environment timing; not proven."
+      ]
+    }
+  ],
+  "unclusteredTests": [],
+  "warnings": [
+    "Synthetic example only; not a real Playwright run.",
+    "Counts are illustrative and must be recomputed from source report."
+  ],
+  "redactionNotes": [
+    "No real credentials or customer data included."
+  ]
+}

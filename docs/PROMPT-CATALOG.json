@@ -1,0 +1,65 @@
+[
+  {
+    "id": "01",
+    "slug": "ai-test-scenario-generator",
+    "title": "AI Test Scenario Generator",
+    "primary_use": "Generate structured test scenarios from requirements",
+    "artifacts": [
+      "prompt",
+      "universal schema",
+      "JSON sample",
+      "CSV adapters",
+      "Excel benchmark"
+    ],
+    "version": "1.3"
+  },
+  {
+    "id": "02",
+    "slug": "playwright-typescript-automation-engineer",
+    "title": "Playwright TypeScript Automation Engineer",
+    "primary_use": "Design and review Playwright TypeScript automation",
+    "artifacts": [
+      "prompt",
+      "TypeScript example"
+    ],
+    "version": "1.0"
+  },
+  {
+    "id": "03",
+    "slug": "ai-playwright-failure-analyzer",
+    "title": "AI Playwright Failure Analyzer",
+    "primary_use": "Analyze failures, retries, clusters, and evidence",
+    "artifacts": [
+      "prompt",
+      "JSON schema",
+      "synthetic JSON example"
+    ],
+    "version": "1.0"
+  },
+  {
+    "id": "04",
+    "slug": "playwright-accessibility-testing-expert",
+    "title": "Playwright Accessibility Testing Expert",
+    "primary_use": "Combine axe-core automation with manual accessibility planning",
+    "artifacts": [
+      "prompt",
+      "fixture",
+      "spec example",
+      "manual checklist",
+      "JSON schema"
+    ],
+    "version": "1.0"
+  },
+  {
+    "id": "05",
+    "slug": "ai-regression-impact-analyzer",
+    "title": "AI Regression Impact Analyzer",
+    "primary_use": "Map code changes to risk-based regression tests",
+    "artifacts": [
+      "prompt",
+      "JSON schema",
+      "synthetic JSON example"
+    ],
+    "version": "1.0"
+  }
+]

@@ -1,0 +1,8 @@
+﻿ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Area Path,Assigned To,State
+,Test Case,Add one available product to cart,1,Open the product detail page for SKU-1001.,The product detail page displays the correct product.,<PROJECT>\<AREA_PATH>,<VALID_ORG_USER>,Design
+,Test Case,Add one available product to cart,2,Select Add to Cart.,The product is added to the cart.,<PROJECT>\<AREA_PATH>,<VALID_ORG_USER>,Design
+,Test Case,Add one available product to cart,3,Open the cart and inspect the line item.,"Product name, SKU, selected options, quantity, price, cart count and subtotal are correct.",<PROJECT>\<AREA_PATH>,<VALID_ORG_USER>,Design
+,Test Case,Validate minimum cart value for promotion,1,Set the eligible cart value just below the configured minimum.,The promotion is not eligible if the documented rule requires the minimum to be met.,<PROJECT>\<AREA_PATH>,<VALID_ORG_USER>,Design
+,Test Case,Validate minimum cart value for promotion,2,Set the eligible cart value exactly at the configured minimum and apply the promotion.,Eligibility follows the documented inclusive or exclusive threshold rule.,<PROJECT>\<AREA_PATH>,<VALID_ORG_USER>,Design
+,Test Case,Prevent duplicate order on repeated Place Order action,1,Submit Place Order once.,The order submission is accepted or a pending state is displayed.,<PROJECT>\<AREA_PATH>,<VALID_ORG_USER>,Design
+,Test Case,Prevent duplicate order on repeated Place Order action,2,Trigger a rapid repeated submission and inspect created orders.,Only the intended order is created; duplicate submissions are safely handled.,<PROJECT>\<AREA_PATH>,<VALID_ORG_USER>,Design

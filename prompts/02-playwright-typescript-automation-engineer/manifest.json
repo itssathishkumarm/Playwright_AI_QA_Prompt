@@ -1,0 +1,19 @@
+{
+  "prompt_id": "02",
+  "title": "Playwright TypeScript Automation Engineer",
+  "version": "1.0",
+  "primary_stack": [
+    "Playwright Test",
+    "TypeScript"
+  ],
+  "files": [
+    "PROMPT-02-Playwright-TypeScript-Automation-Engineer.md",
+    "README.md",
+    "examples/ecommerce-cart-test-example.ts"
+  ],
+  "validation": {
+    "package_created": true,
+    "typescript_example_included": true,
+    "execution_against_real_application": false
+  }
+}

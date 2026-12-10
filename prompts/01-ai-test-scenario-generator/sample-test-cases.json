@@ -1,0 +1,115 @@
+[
+  {
+    "test_case_id": "CART-001",
+    "requirement_ids": [
+      "BR-01"
+    ],
+    "title": "Add one available product to cart",
+    "preconditions": [
+      "Product is active, in stock and purchasable.",
+      "Customer is on the product detail page."
+    ],
+    "steps": [
+      {
+        "action": "Open the product detail page for SKU-1001.",
+        "test_data": "SKU-1001",
+        "expected_result": "The product detail page displays the correct product."
+      },
+      {
+        "action": "Select Add to Cart.",
+        "test_data": "Quantity 1",
+        "expected_result": "The product is added to the cart."
+      },
+      {
+        "action": "Open the cart and inspect the line item.",
+        "test_data": "",
+        "expected_result": "Product name, SKU, selected options, quantity, price, cart count and subtotal are correct."
+      }
+    ],
+    "category": "Positive",
+    "priority": "P0",
+    "automation_type": "UI",
+    "component": "Cart / PDP",
+    "tags": [
+      "smoke",
+      "cart",
+      "add"
+    ],
+    "assumptions": [],
+    "open_questions": []
+  },
+  {
+    "test_case_id": "PROMO-008",
+    "requirement_ids": [
+      "BR-05"
+    ],
+    "title": "Validate minimum cart value for promotion",
+    "preconditions": [
+      "A promotion with a documented minimum spend is configured.",
+      "The test environment permits controlled cart totals."
+    ],
+    "steps": [
+      {
+        "action": "Set the eligible cart value just below the configured minimum.",
+        "test_data": "Minimum minus 0.01 in the applicable currency",
+        "expected_result": "The promotion is not eligible if the documented rule requires the minimum to be met."
+      },
+      {
+        "action": "Set the eligible cart value exactly at the configured minimum and apply the promotion.",
+        "test_data": "Minimum threshold",
+        "expected_result": "Eligibility follows the documented inclusive or exclusive threshold rule."
+      }
+    ],
+    "category": "Boundary",
+    "priority": "P1",
+    "automation_type": "UI + API",
+    "component": "Promotions / Cart",
+    "tags": [
+      "promo",
+      "boundary"
+    ],
+    "assumptions": [
+      "The promotion's threshold and subtotal basis must be supplied."
+    ],
+    "open_questions": [
+      "Is the minimum evaluated before or after discounts, tax and shipping?"
+    ]
+  },
+  {
+    "test_case_id": "CHK-005",
+    "requirement_ids": [
+      "BR-09"
+    ],
+    "title": "Prevent duplicate order on repeated Place Order action",
+    "preconditions": [
+      "Valid checkout is ready in a non-production environment.",
+      "The payment/order system supports safe test inspection."
+    ],
+    "steps": [
+      {
+        "action": "Submit Place Order once.",
+        "test_data": "Approved payment sandbox data",
+        "expected_result": "The order submission is accepted or a pending state is displayed."
+      },
+      {
+        "action": "Trigger a rapid repeated submission and inspect created orders.",
+        "test_data": "Controlled repeated click/request",
+        "expected_result": "Only the intended order is created; duplicate submissions are safely handled."
+      }
+    ],
+    "category": "Negative",
+    "priority": "P0",
+    "automation_type": "UI + API",
+    "component": "Checkout / Orders",
+    "tags": [
+      "checkout",
+      "idempotency"
+    ],
+    "assumptions": [
+      "Use only a sandbox and an approved idempotency test strategy."
+    ],
+    "open_questions": [
+      "What is the expected idempotency key and duplicate-submit behavior?"
+    ]
+  }
+]
