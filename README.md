@@ -32,25 +32,54 @@ This repository contains prompt instructions, examples, schemas, and benchmark/e
 
 These prompts can be used independently or as stages in a QA workflow. They do not automatically call one another or connect to your CI pipeline.
 
+## Repository validation
+
+The repository includes a lightweight GitHub Actions workflow that helps catch malformed structured assets before changes are merged.
+
+- The **Validate portfolio assets** workflow runs on pull requests targeting `main`, pushes to `main` and `chore/**` branches, and manual dispatch.
+- The Python validation script checks JSON syntax and CSV readability/row-width consistency.
+- The workflow uses Python's standard library; no third-party Python dependencies are required.
+- See [docs/VALIDATION.md](docs/VALIDATION.md) for the checks, triggers, and limitations.
+
+These checks validate file structure only. They do not verify vendor-specific test-management imports, TypeScript compilation, Playwright test execution, or full WCAG conformance.
+
+## Contribution templates
+
+Use the GitHub issue forms to report a defect or propose an improvement:
+
+- **Bug report:** describe the affected prompt or asset, expected behavior, and reproducible details.
+- **Feature request:** explain the use case, proposed improvement, and expected benefit.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance. Pull requests should explain the motivation, list changed assets, and include relevant validation results.
+
 ## Repository structure
 
 ```text
 .
-├── README.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── RELEASE-CHECKLIST.md
-├── LICENSE-DECISION-REQUIRED.md
 ├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.yml
+│   │   ├── config.yml
+│   │   └── feature_request.yml
+│   ├── workflows/
+│   │   └── validate-assets.yml
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/
-│   └── PORTFOLIO-OVERVIEW.md
-└── prompts/
-    ├── 01-ai-test-scenario-generator/
-    ├── 02-playwright-typescript-automation-engineer/
-    ├── 03-ai-playwright-failure-analyzer/
-    ├── 04-playwright-accessibility-testing-expert/
-    └── 05-ai-regression-impact-analyzer/
+│   ├── PORTFOLIO-OVERVIEW.md
+│   └── VALIDATION.md
+├── prompts/
+│   ├── 01-ai-test-scenario-generator/
+│   ├── 02-playwright-typescript-automation-engineer/
+│   ├── 03-ai-playwright-failure-analyzer/
+│   ├── 04-playwright-accessibility-testing-expert/
+│   └── 05-ai-regression-impact-analyzer/
+├── scripts/
+│   └── validate_assets.py
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── LICENSE-DECISION-REQUIRED.md
+├── README.md
+└── RELEASE-CHECKLIST.md
 ```
 
 ## Quality and limitations
@@ -60,15 +89,11 @@ These prompts can be used independently or as stages in a QA workflow. They do n
 - Prompt 01 export examples are platform-oriented samples. Validate mappings against your own TestRail, Azure DevOps, or Xray project configuration before importing.
 - AI-generated test selection and root-cause classifications are recommendations that require engineering review.
 - Automated axe-core scans do not establish complete WCAG conformance.
-- No live application, repository, CI pipeline, test-management project, or LLM provider is connected by this repository.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Please read the target platform's own contribution rules before adapting or submitting these assets to another project.
+- No live application, repository, CI pipeline, test-management project, or LLM provider is connected by these prompts.
 
 ## Licensing
 
-No license has been selected or included in this starter package. Review [LICENSE-DECISION-REQUIRED.md](LICENSE-DECISION-REQUIRED.md) before making the repository public. Do not assume that public visibility alone grants reuse rights.
+No license has been selected or included in this starter package. Review [LICENSE-DECISION-REQUIRED.md](LICENSE-DECISION-REQUIRED.md) before making or maintaining the repository public. Do not assume that public visibility alone grants reuse rights.
 
 ## Disclaimer
 
